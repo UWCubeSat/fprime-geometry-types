@@ -293,13 +293,14 @@ class Quaternion : public QuaternionBase {
 
         return Vector<3, VECTOR_T, VECTOR_CONT>({r.x(), r.y(), r.z()});
     }
-
+    */
     template <typename VECTOR_T, typename VECTOR_CONT>
     Vector<3, VECTOR_T, VECTOR_CONT> rotate_vector(const Vector<3, VECTOR_T, VECTOR_CONT>& v) const {
         const Vector<3, VECTOR_T, VECTOR_CONT> qv({this->x(), this->y(), this->z()});
         const Vector<3, VECTOR_T, VECTOR_CONT> t = qv.cross(v) * 2.0;
         return v + t * this->w() + qv.cross(t);
     }
+    /*
     template <typename VECTOR_2_T,
               typename VECTOR_2_CONT,
               typename VECTOR_3_T = Vector3DBase::ElementType,
