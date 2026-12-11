@@ -155,7 +155,7 @@ class Matrix : public MATRIX_CONTAINER {
     bool operator==(const Matrix<N, MATRIX_FLOAT, OTHER_MATRIX_CONT>& other) const noexcept {
         for (U8 i = 0; i < this->n(); i++) {
             for (U8 j = 0; j < this->n(); j++) {
-                if (MATRIX_CONTAINER::operator[](i* this->n() + j) != other[i, j]) {
+                if (MATRIX_CONTAINER::operator[](i* this->n() + j) != other.cell(i, j)) {
                     return false;
                 }
             }
